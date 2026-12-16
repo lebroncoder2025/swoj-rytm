@@ -23,7 +23,7 @@ Otwórz index.html w przeglądarce lub uruchom `python -m http.server 8000` i pr
 
 - W config.js edytuj tablicę designs. Kolejność pól to tytuł, styl, opis, typografia, ciemny kolor, jasny kolor i akcent. Funkcja category przypisuje projekty do filtrów.
 - W index.html edytuj teksty i metadane. W style.css zmienisz kolory i układ. W assets są zdjęcie wygenerowane na potrzeby projektu, podgląd udostępniania, kokarda SVG oraz lokalne fonty Cormorant Garamond i DM Sans z licencjami OFL.
-- W app.js tablica marks zawiera rysunki SVG, a placement określa ich skalę i położenie. Zachowaj kolejność zgodną z designs. Samodzielne znaki na przezroczystym tle znajdziesz w [katalogu SVG](output/svg). Kolejność prezentacji ustala tablica order, dzięki czemu wcześniejsze ulubione zachowują swoje identyfikatory. Plansze PNG są ponumerowane tak jak galeria. Projekty 01–08 dotyczą kizomby, 09–12 bachaty, a 13–18 to inspiracje uniwersalne.
+- W assets/marks.js znajdziesz 18 wektorowych sylwetek opracowanych ze szkiców wygenerowanych w ImageGen. Kolejność odpowiada tablicy designs w config.js. Projekty 01–07 dotyczą kizomby, 08–13 bachaty, a 14–18 pokazują instruktorkę solo. [Znaki SVG](output/svg) mają przezroczyste tło. Są to inspiracje do dalszego uproszczenia i dopracowania.
 - Kody QR i kartki powstają z cards.py. W Pythonie zainstaluj zależności poleceniem `python -m pip install reportlab pymupdf qrcode pillow zxing-cpp "fonttools[woff]"`, potem uruchom `python cards.py` w katalogu projektu. Skrypt nadpisze wynikowe kartki i kody, sprawdzi format oraz odczyt QR z renderów PDF.
 
 ## GitHub Pages
