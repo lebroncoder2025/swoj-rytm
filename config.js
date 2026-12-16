@@ -16,6 +16,23 @@ const designs = [
 ["Akcent", "Praca bioder", "Mocno postawione stopy, dłoń na biodrze i łuk nad głową zatrzymują pozę na jeden takt.", "Cormorant Garamond", "#542342", "#f5e1cc", "#c87353"],
 ["Fala", "Praca ramion", "Dłonie prowadzą ruch wokół głowy. Łuk ramion powtarza się niżej w linii talii.", "Arial Black Italic", "#201e23", "#ff7750", "#fff3df"],
 ["Swoboda", "Krok z rozmachem", "Włosy i szerokie nogawki podążają za ruchem tancerki. Duży krok i otwarta klatka piersiowa nadają sylwetce lekkość.", "Cormorant Garamond", "#372e4b", "#f2eaf5", "#ba9459"],
-["Finał", "Poza końcowa", "Skrzyżowane nogi i ramię wyciągnięte wysoko po skosie. Tak mógłby wyglądać ostatni akcent Twojej choreografii.", "DM Sans", "#192e63", "#dce6ff", "#7294dc"]
+["Finał", "Poza końcowa", "Skrzyżowane nogi i ramię wyciągnięte wysoko po skosie. Tak mógłby wyglądać ostatni akcent Twojej choreografii.", "DM Sans", "#192e63", "#dce6ff", "#7294dc"],
+["Passada", "Krok chodzony", "Partnerka cofa się o mały krok. Ich ramiona pozostają na tej samej wysokości, a między kolanami zostaje tylko cienka smuga światła.", "Cormorant Garamond Italic", "#592038", "#f9e4dc", "#bf8877"],
+["Abraço", "Bliskie objęcie", "Jesteś tuż za plecami tancerki. Widać, jak opiera ramię na barku partnera i jak jego dłoń domyka objęcie.", "DM Sans", "#162f35", "#f9e1b8", "#c18259"],
+["Miękki puls", "Przeniesienie ciężaru", "Spójrz na lekko ugięte kolana. Pod stopami biegnie łuk, jakby parkiet na moment ugiął się razem z parą.", "Cormorant Garamond", "#613327", "#f6e2b9", "#c7805a"],
+["Wokół osi", "Tusz i pędzel", "Jeden ślad pędzla otacza parę. Krąg urywa się przy stopach, tam, gdzie zaczyna się następny krok.", "Cormorant Garamond Italic", "#302132", "#f7dacd", "#a96f64"],
+["Z góry", "Wspólna oś", "Tak mógłby wyglądać obrót widziany spod sufitu sali. Przedramiona tancerzy i łuki po bokach tworzą razem okrąg.", "DM Sans", "#531733", "#f6dcbd", "#be8350"],
+["Saída", "Wyjście z pary", "Znak nawiązuje do chwili, gdy partnerka wychodzi z zamkniętej pozycji i przechodzi obok partnera. Ich kroki układają się obok siebie.", "Cormorant Garamond", "#183939", "#e6eee1", "#d2a25f"],
+["Korzenie", "Angola i kizomba", "Zarys Afryki otacza parę w bliskim objęciu. To ukłon w stronę Angoli, skąd pochodzi kizomba.", "Cormorant Garamond Italic", "#4b211c", "#f8d291", "#c37945"],
+["Tuż nad ziemią", "Praca stóp", "Wąski prześwit między butami pozwala zobaczyć, jak blisko mijają się stopy. Jeden krótki łuk wyznacza parkiet.", "DM Sans", "#282136", "#ece0ff", "#b39cad"],
+["W jednym rytmie", "Splecione kroki", "Linia ramienia prowadzi w dół, do skrzyżowanych nóg. Z daleka widać jedną sylwetkę, z bliska można prześledzić każdy krok.", "Cormorant Garamond", "#55223b", "#f8dfd8", "#cf938c"],
+["Przy uchu", "Pauza w objęciu", "Dłoń na karku i zamknięte oczy tancerki wyznaczają moment zatrzymania. Półksiężyc wokół pary zostawia miejsce na oddech.", "Cormorant Garamond Italic", "#233855", "#f1dfc7", "#c6a05d"],
+["Wieczór w Luandzie", "Łuk i zachód słońca", "Wyobraź sobie ostatnią piosenkę przy otwartym oknie. Nisko nad horyzontem zachodzi słońce, a para stawia drobne kroki w objęciu.", "DM Sans", "#72352a", "#f8e1c4", "#c37948"],
+["Maré", "Kołysanie", "Zewnętrzna linia biodra przechodzi w morską falę. Ten miękki ruch przypomina kołysanie pary, zanim ruszy z miejsca.", "Cormorant Garamond", "#163e42", "#e5efe5", "#88ada7"],
+["Requinto", "Gitara bachaty", "Obrót pod ręką wypełnia pudło gitary. Najpierw widać instrument, po chwili w jego środku pojawia się para.", "Cormorant Garamond Italic", "#551d32", "#ffce94", "#c56649"],
+["Tres y tap", "Akcent na cztery", "Pod stopami pary są trzy pełne punkty i jeden pusty. Trzy kroki z przeniesieniem ciężaru i lekkie dotknięcie podłogi na cztery.", "DM Sans", "#24364b", "#ffe0b8", "#c18b59"],
+["Onda", "Bachata sensual", "Pomiędzy sylwetkami biegnie jasna fala. Od uniesionego ramienia przez klatkę piersiową aż do bioder można prześledzić kierunek ruchu.", "Cormorant Garamond", "#571a3a", "#f8d1d9", "#cc748a"],
+["Otra vez", "Obrót i winyl", "Spódnica przechodzi w rowki płyty, a złączone ręce zamykają łuk nad głową tancerki. To ten utwór, który masz ochotę puścić jeszcze raz.", "Cormorant Garamond Italic", "#361f57", "#f3d7ff", "#ae87ce"]
 ];
-const category=i=>i<7?'Kizomba':i<13?'Bachata':'Solo';
+const newOrder=[22, 29, 23, 30, 19, 24, 27, 31, 21, 32, 28, 25, 18, 33, 20, 26];
+const category=i=>i>=30?'Bachata':i>=18?'Kizomba':i>=13?'Solo':i>=7?'Bachata':'Kizomba';

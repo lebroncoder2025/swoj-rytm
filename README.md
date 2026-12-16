@@ -1,6 +1,6 @@
 # Swój rytm
 
-[Otwórz prezent](https://lebroncoder2025.github.io/swoj-rytm/) · [Kartki do druku](output/pdf) · [Wszystkie 18 znaków](output/inspiracje.jpg) · [Plansze z inspiracjami](output/logo) · [Kody QR](qr)
+[Otwórz prezent](https://lebroncoder2025.github.io/swoj-rytm/) · [Kartki do druku](output/pdf) · [16 nowych znaków](output/nowe.jpg) · [Wszystkie 34 znaki](output/inspiracje.jpg) · [Plansze z inspiracjami](output/logo) · [Kody QR](qr)
 
 ![Porównanie awersów i rewersów](output/kartki.jpg)
 
@@ -23,7 +23,7 @@ Otwórz index.html w przeglądarce lub uruchom `python -m http.server 8000` i pr
 
 - W config.js edytuj tablicę designs. Kolejność pól to tytuł, styl, opis, typografia, ciemny kolor, jasny kolor i akcent. Funkcja category przypisuje projekty do filtrów.
 - W index.html edytuj teksty i metadane. W style.css zmienisz kolory i układ. W assets są zdjęcie wygenerowane na potrzeby projektu, podgląd udostępniania, kokarda SVG oraz lokalne fonty Cormorant Garamond i DM Sans z licencjami OFL.
-- W assets/marks.js znajdziesz 18 wektorowych sylwetek opracowanych ze szkiców wygenerowanych w ImageGen. Kolejność odpowiada tablicy designs w config.js. Projekty 01–07 dotyczą kizomby, 08–13 bachaty, a 14–18 pokazują instruktorkę solo. [Znaki SVG](output/svg) mają przezroczyste tło. Są to inspiracje do dalszego uproszczenia i dopracowania.
+- W assets/marks.js znajdziesz 34 wektorowe znaki opracowane ze szkiców wygenerowanych w ImageGen. Kolejność odpowiada tablicy designs w config.js. Projekty 01–07 dotyczą kizomby, 08–13 bachaty, a 14–18 pokazują instruktorkę solo. Pozycje 19–30 to nowe znaki kizomby, a 31–34 bachaty. Nowe pozycje są wyświetlane najpierw, zgodnie z newOrder. Numeracja plików od 01 odpowiada kolejności w designs. [Znaki SVG](output/svg) mają przezroczyste tło. Są to inspiracje do dalszego uproszczenia i dopracowania.
 - Kody QR i kartki powstają z cards.py. W Pythonie zainstaluj zależności poleceniem `python -m pip install reportlab pymupdf qrcode pillow zxing-cpp "fonttools[woff]"`, potem uruchom `python cards.py` w katalogu projektu. Skrypt nadpisze wynikowe kartki i kody, sprawdzi format oraz odczyt QR z renderów PDF.
 
 ## GitHub Pages

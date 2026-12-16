@@ -1,9 +1,9 @@
 const $=s=>document.querySelector(s), dialog=$('dialog'), body=$('#body')
 const heart='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21 3 12C-3 5 7 -1 12 6C17 -1 27 5 21 12Z"/></svg>'
 $('.heart').innerHTML=heart
-function logo(i,dark=false){
+function logo(i,dark=false,profile=false){
  const [name,,, ,a,b]=designs[i]
- return `<svg role="img" aria-label="Symbol – ${name}" viewBox="0 0 320 180" style="background:${dark?a:b};color:${dark?b:a}" fill="currentColor">${marks[i]}</svg>`
+ return `<svg role="img" aria-label="Symbol – ${name}" viewBox="${profile?"48 -22 224 224":"0 0 320 180"}" style="background:${dark?a:b};color:${dark?b:a}" fill="currentColor">${marks[i]}</svg>`
 }
 let fav=new Set()
 try{fav=new Set(JSON.parse(localStorage.getItem('swoj-rytm-dance')||'[]').filter(i=>designs[i]))}catch{}
@@ -12,15 +12,15 @@ function update(){
  $('#count').textContent=fav.size
  document.querySelectorAll('[data-like]').forEach(el=>el.setAttribute('aria-pressed',fav.has(+el.dataset.like)))
 }
-const order=designs.map((_,i)=>i)
-const num=i=>String(order.indexOf(i)+1).padStart(2,'0')
+const order=[...newOrder,...Array.from({length:18},(_,i)=>i)]
 let visible=order, sequence=order
 const filters=['Wszystkie','Kizomba','Bachata','Solo']
-$('#filters').innerHTML=filters.map(f=>`<button data-filter="${f}">${f} <small>${order.filter(i=>f===filters[0]||category(i)===f).length}</small></button>`).join('')
+const matches=(i,f)=>f===filters[0]||category(i)===f
+$('#filters').innerHTML=filters.map(f=>`<button data-filter="${f}">${f} <small>${order.filter(i=>matches(i,f)).length}</small></button>`).join('')
 function render(filter){
- visible=order.filter(i=>filter===filters[0]||category(i)===filter)
+ visible=order.filter(i=>matches(i,filter))
  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter))
- $('#grid').innerHTML=visible.map((i,k)=>`<article><button data-open="${i}">${logo(i,k%2)}<strong>${num(i)} &nbsp; ${designs[i][0]} ↗</strong>${category(i)} · ${designs[i][1]}</button>${like(i)}</article>`).join('')
+ $('#grid').innerHTML=visible.map((i,k)=>`<article><button data-open="${i}">${logo(i,k%2)}<strong>${designs[i][0]} ↗</strong>${category(i)} · ${designs[i][1]}</button>${like(i)}</article>`).join('')
  update()
 }
 render(filters[0])
@@ -38,6 +38,7 @@ function detail(i){
  show(`<div class="tools ${sequence.length===1?"single":""}"><button data-open="${step(i,-1)}" aria-label="Poprzedni">←</button> ${sequence.indexOf(i)+1} / ${sequence.length} <button data-open="${step(i,1)}" aria-label="Następny">→</button>${like(i)}</div>
  <div class="label">${category(i)} · ${type}</div><h2 id="title">${name}</h2><p>${idea}</p><div class="pair">${[false,true].map(dark=>`<button data-zoom aria-label="Powiększ logo – ${dark?"ciemne":"jasne"} tło" aria-pressed="false">${logo(i,dark)}</button>`).join("")}</div><p>Krój do materiałów · ${font}</p>
  <div class="colors">${colors.map(c=>'<span style="border-color:'+c+'">'+c+'</span>').join('')}</div>
+ <h3>Na zdjęciu profilowym</h3><div class="profiles">${logo(i,true,true)}${logo(i,false,true)}${logo(i,true,true)}</div>
  <h3>Wizytówka</h3><div class="mock" style="--paper:${colors[2]};--ink:${colors[0]};--light:${colors[1]}">${logo(i)}${logo(i,true)}</div>`,i)
 }
 function favorites(){

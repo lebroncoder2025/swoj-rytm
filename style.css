@@ -108,3 +108,10 @@ dialog{padding:22px 16px}
 dialog .label{font-size:10px;justify-content:start}
 .tools.single button[data-open]{display:none}
 @media(max-width:720px){#filters{display:grid;grid-template-columns:1fr 1fr;gap:7px}#filters button{font-size:14px;padding:10px 0}.saved-grid{grid-template-columns:1fr}.mock div{font-size:7px}}
+
+.profiles{display:flex;align-items:center;gap:24px;padding:12px 0}
+.profiles svg{width:112px;border-radius:50%}
+.profiles svg:nth-child(2){width:64px}
+.profiles svg:nth-child(3){width:36px}
+@media(min-width:721px){#grid article svg[role=img]{transition:filter .25s}#grid article button:hover svg[role=img]{filter:brightness(.94)}}
+@media(max-width:380px){.profiles{gap:14px}}
