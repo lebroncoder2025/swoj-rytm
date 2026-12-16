@@ -1,0 +1,3 @@
+tmp/
+*.zip
+__pycache__/
