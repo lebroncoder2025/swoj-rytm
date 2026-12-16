@@ -1,37 +1,30 @@
 const $=s=>document.querySelector(s), dialog=$('dialog'), body=$('#body')
 const heart='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21 3 12C-3 5 7 -1 12 6C17 -1 27 5 21 12Z"/></svg>'
 $('.heart').innerHTML=heart
-$('#placeholder').textContent=brand
 const marks=[
- '<path d="M69 127C130 102 241 150 248 105C251 88 219 113 235 123Q252 132 271 112" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+ '<path fill-rule="evenodd" d="M75 101C135 108 217 0 170 18C127 35 128 153 240 50C158 173 98 50 169 14C240 -19 155 124 75 101Z"/>',
  '<path d="M110 88C156 -3 262 8 161 84C234 18 153 26 110 88M210 46C164 137 58 126 159 50C86 116 167 108 210 46"/>',
  '<circle cx="158" cy="36" r="7"/><path d="M95 50Q154 78 207 12Q184 47 166 53Q144 68 174 76Q206 84 229 66Q200 98 151 80Q129 80 96 114Q112 90 140 74Q164 56 95 50"/>',
- '<path d="M62 50H234L220 61H53ZM83 121H249L263 110H97Z"/>',
+ '<path d="M91 96L142 33H164L113 96ZM122 96L173 33H214L163 96ZM172 96L211 48L196 96Z"/>',
  Array.from({length:5},(_,i)=>'<path d="M160 75C108 13 212 13 160 75Z" transform="rotate('+i*72+' 160 68)" fill="none" stroke="currentColor" stroke-width="1.7"/>').join(''),
  [16,34,58,80,54,30,44,66,33].map((h,i)=>'<rect rx="4" x="'+(108+i*12)+'" y="'+(67-h/2)+'" height="'+h+'" width="8"/>').join(''),
  '<circle cx="146" cy="33" r="11"/><circle cx="170" cy="38" r="9"/><path d="M154 49Q100 30 134 107Q123 60 162 55Q183 56 179 110Q222 27 154 49M148 110Q190 83 143 61Q165 83 148 110"/>',
- '<path d="M131 29h26v3h-8v68h8v3h-26v-3h7V32h-7ZM176 29h22v3h-9l-32 31q61 71 53 15q14 64-61-14l34-32h-7Z"/><path d="M171 19C94 26 98 110 169 111" stroke="currentColor" fill="none" stroke-width="2"/>',
+ '<circle cx="148" cy="57" r="10"/><circle cx="172" cy="62" r="8"/><path d="M188 29C130 -14 58 79 170 108C91 72 133 6 188 29M132 100C190 143 262 50 150 21C229 57 187 123 132 100"/>',
  '<path fill="none" stroke="currentColor" stroke-width="2" d="M95 106Q148 102 132 80C95 14 153 12 159 47l-6 15 6 3-5 5q0 15-14 8M225 106Q172 102 188 80C225 14 167 12 161 47l6 15-6 3 5 5q0 15 14 8"/>',
  Array.from({length:6},(_,k)=>`<path d="M97 86Q133 ${-22+k*11} 160 ${50+k*6}T223 48" stroke="currentColor" stroke-width="2" fill="none"/>`).join(''),
  '<path d="M158 110C63 67 146 -26 158 57Q112 29 158 110M162 22C257 65 174 158 162 75Q208 103 162 22"/>',
- '<g transform="skewX(-18)"><rect x="163" y="34" width="12" height="32"/><rect x="183" y="34" width="12" height="32"/></g>',
+ '<path d="M154 18Q101 54 154 112Q140 67 154 18M166 18Q219 76 166 112Q180 63 166 18"/>',
  '<circle cx="160" cy="65" r="49" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M174 31A24 24 0 1 0 187 63A26 26 0 0 1 174 31M112 70h96l-48 5ZM120 80h80l-40 5ZM130 90h60l-30 5ZM142 100h36l-18 4Z"/>',
  '<path d="M160 65C81 -43 80 165 160 65S241 173 160 65Z" fill="none" stroke="currentColor" stroke-width="9" transform="rotate(-23 160 65)"/><circle cx="121" cy="32" r="5"/><circle cx="199" cy="98" r="5"/>',
  [0,1,2,3,4,5,6,7].map(k=>`<circle cx="${104+k*16}" cy="${k<4?47+k*8:79-(k-4)*8}" r="${k%4===3?4:6}" stroke="currentColor" stroke-width="2" fill="${k%4===3?'none':'currentColor'}"/>`).join(''),
- Array.from({length:6},(_,k)=>`<path d="M133 108L${133+k*6} 23C206 15 196 60 150 61C218 52 211 115 133 108" fill="none" stroke="currentColor" stroke-width="1.5"/>`).join(''),
+ Array.from({length:6},(_,k)=>`<path d="M107 102C${100+k*19} ${-15+k*16} ${127+k*19} ${145-k*16} 213 28" fill="none" stroke="currentColor" stroke-width="2.8"/>`).join(""),
  '<path d="M65 95Q176 0 181 59Q187 91 135 84Q113 71 178 59Q224 48 235 19Q233 56 260 51Q230 59 225 91Q225 57 196 65C88 88 168 86 166 62Q160 40 65 95"/>',
  '<path d="M112 73a48 48 0 0 1 96 0Q181 52 160 68T112 73M112 80Q137 92 160 76T208 80Q188 68 160 86T112 80M125 95Q147 103 164 93T195 91Q166 117 125 95"/>'
 ]
+const placement=['translate(160 90) scale(1.0727) translate(-157.50 -56.27)', 'translate(160 90) scale(1.2600) translate(-160.00 -67.00)', 'translate(160 90) scale(1.0784) translate(-162.00 -63.00)', 'translate(160 90) scale(1.4390) translate(-152.50 -64.50)', 'translate(160 90) scale(1.3702) translate(-160.00 -68.64)', 'translate(160 90) scale(1.3750) translate(-160.00 -67.00)', 'translate(160 90) scale(1.2500) translate(-158.26 -66.00)', 'translate(160 90) scale(1.1785) translate(-160.00 -64.50)', 'translate(160 90) scale(1.3492) translate(-160.00 -65.23)', 'translate(160 90) scale(1.4048) translate(-160.00 -59.37)', 'translate(160 90) scale(1.2500) translate(-160.00 -66.00)', 'translate(160 90) scale(1.1702) translate(-160.00 -65.00)', 'translate(160 90) scale(1.1224) translate(-160.00 -65.00)', 'translate(160 90) scale(1.0389) translate(-160.35 -64.85)', 'translate(160 90) scale(1.4508) translate(-159.00 -63.00)', 'translate(160 90) scale(1.4865) translate(-160.29 -65.00)', 'translate(160 90) scale(0.9077) translate(-162.50 -57.00)', 'translate(160 90) scale(1.3736) translate(-160.00 -65.04)']
 function logo(i,dark=false){
- let [,,,font,a,b]=designs[i]
- if(i>=6){
-  const upper=[7,8,9,12,13,14,16].includes(i)
-  const label=upper?brand.toUpperCase():brand
-  return `<svg role="img" aria-label="Logo ${brand}" viewBox="0 0 320 180" style="background:${dark?a:b};color:${dark?b:a}" fill="currentColor">${marks[i]}
-  <text x="160" y="${i===11?121:146}" text-anchor="middle" font-family="${font.startsWith('DM')?'Sans':'Display'}" font-style="${font.includes('Italic')?'italic':'normal'}" font-size="${i===11?57:upper?23:38}" letter-spacing="${upper?6:0}">${label}</text></svg>`
- }
- return `<svg role="img" aria-label="Logo ${brand}" viewBox="0 0 320 180" style="background:${dark?a:b};color:${dark?b:a}" fill="currentColor">${marks[i]}
- <text x="160" y="${[110,139,145,105,145,141][i]}" text-anchor="middle" font-family="${['Display','Sans','Display','Arial','Display','Sans'][i]}" font-size="${[80,20,36,55,26,29][i]}" letter-spacing="${[-4,7,1,-2,6,-1][i]}" font-weight="${i===3?900:400}" font-style="${[0,3].includes(i)?'italic':'normal'}">${[1,3,4].includes(i)?brand.toUpperCase():i===5?brand.toLowerCase():brand}</text></svg>`
+ const [name,,, ,a,b]=designs[i]
+ return `<svg role="img" aria-label="Symbol – ${name}" viewBox="0 0 320 180" style="background:${dark?a:b};color:${dark?b:a}" fill="currentColor"><g transform="${placement[i]}">${marks[i]}</g></svg>`
 }
 let fav=new Set()
 try{fav=new Set(JSON.parse(localStorage.getItem('luma')||'[]').filter(i=>designs[i]))}catch{}
@@ -64,9 +57,9 @@ function show(html,i=-1){
 function detail(i){
  let [name,type,idea,font,...colors]=designs[i]
  show(`<div class="tools ${sequence.length===1?"single":""}"><button data-open="${step(i,-1)}" aria-label="Poprzedni">←</button> ${sequence.indexOf(i)+1} / ${sequence.length} <button data-open="${step(i,1)}" aria-label="Następny">→</button>${like(i)}</div>
- <div class="label">${category(i)} · ${type}</div><h2 id="title">${name}</h2><p>${idea}</p><div class="pair">${[false,true].map(dark=>`<button data-zoom aria-label="Powiększ logo – ${dark?"ciemne":"jasne"} tło" aria-pressed="false">${logo(i,dark)}</button>`).join("")}</div><p>Typografia · ${font}</p>
+ <div class="label">${category(i)} · ${type}</div><h2 id="title">${name}</h2><p>${idea}</p><div class="pair">${[false,true].map(dark=>`<button data-zoom aria-label="Powiększ logo – ${dark?"ciemne":"jasne"} tło" aria-pressed="false">${logo(i,dark)}</button>`).join("")}</div><p>Krój do materiałów · ${font}</p>
  <div class="colors">${colors.map(c=>'<span style="border-color:'+c+'">'+c+'</span>').join('')}</div>
- <h3>Wizytówka</h3><div class="mock" style="--paper:${colors[2]};--ink:${colors[0]};--light:${colors[1]}"><div>${i<6?"KIZOMBA · BACHATA":category(i).toUpperCase()}<br><br>${brand}<br>────────</div>${logo(i,true)}</div>`,i)
+ <h3>Wizytówka</h3><div class="mock" style="--paper:${colors[2]};--ink:${colors[0]};--light:${colors[1]}">${logo(i)}${logo(i,true)}</div>`,i)
 }
 function favorites(){
  show('<h2 id="title">Ulubione</h2>'+(fav.size?'<div class="saved-grid">'+[...fav].map(i=>`<article><button data-open="${i}">${logo(i)}${designs[i][0]}</button>${like(i)}</article>`).join('')+'</div>':'<p>Zaznacz sercem projekty, do których chcesz wrócić.</p><a class="cta" href="#inspiracje" id="browse">Zobacz galerię</a>'),-2)

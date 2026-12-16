@@ -21,9 +21,9 @@ Uzgodnij z drukarnią profil barwny dla wybranego papieru. PDF nie zawiera profi
 
 Otwórz index.html w przeglądarce lub uruchom `python -m http.server 8000` i przejdź pod http://localhost:8000/. Strona jest statyczna. Galeria wymaga JavaScriptu. Ulubione trafiają do localStorage danej przeglądarki. Serduszka pozwalają zestawić wybrane znaki w prywatnej galerii. Strona służy wyłącznie do prezentacji inspiracji.
 
-- W config.js zmień brand (roboczo Luma) oraz designs. Kolejność pól to tytuł, styl, opis, typografia, ciemny kolor, jasny kolor i akcent. Funkcja category przypisuje projekty do filtrów.
+- W config.js edytuj tablicę designs. Kolejność pól to tytuł, styl, opis, typografia, ciemny kolor, jasny kolor i akcent. Funkcja category przypisuje projekty do filtrów.
 - W index.html edytuj teksty i metadane. W style.css zmienisz kolory i układ. W assets są zdjęcie wygenerowane na potrzeby projektu, podgląd udostępniania, kokarda SVG oraz lokalne fonty Cormorant Garamond i DM Sans z licencjami OFL.
-- W app.js tablica marks zawiera rysunki SVG, a funkcja logo składa znak z napisem. Zachowaj kolejność zgodną z designs. Po zmianie długości nazwy dopasuj wielkości liter i sprawdź układ. Kolejność prezentacji ustala tablica order, dzięki czemu wcześniejsze ulubione zachowują swoje identyfikatory. Plansze PNG są ponumerowane tak jak galeria. Projekty 01–08 dotyczą kizomby, 09–12 bachaty, a 13–18 to inspiracje uniwersalne.
+- W app.js tablica marks zawiera rysunki SVG, a placement określa ich skalę i położenie. Zachowaj kolejność zgodną z designs. Samodzielne znaki na przezroczystym tle znajdziesz w [katalogu SVG](output/svg). Kolejność prezentacji ustala tablica order, dzięki czemu wcześniejsze ulubione zachowują swoje identyfikatory. Plansze PNG są ponumerowane tak jak galeria. Projekty 01–08 dotyczą kizomby, 09–12 bachaty, a 13–18 to inspiracje uniwersalne.
 - Kody QR i kartki powstają z cards.py. W Pythonie zainstaluj zależności poleceniem `python -m pip install reportlab pymupdf qrcode pillow zxing-cpp "fonttools[woff]"`, potem uruchom `python cards.py` w katalogu projektu. Skrypt nadpisze wynikowe kartki i kody, sprawdzi format oraz odczyt QR z renderów PDF.
 
 ## GitHub Pages

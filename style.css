@@ -68,7 +68,7 @@ dialog h2{font-size:44px}
 .mock{background:var(--paper);padding:11% 0;display:flex;align-items:center;justify-content:center}
 .mock>*{width:42%;aspect-ratio:16/9;box-shadow:3px 9px 16px #21160d55;transform:rotate(-9deg)}
 .mock div{background:var(--light);color:var(--ink);font-size:clamp(8px,1.5vw,15px);padding:4%;line-height:1.25}
-.mock svg{transform:rotate(9deg)}
+.mock svg:last-child{transform:rotate(9deg)}
 .row{justify-content:space-between;padding:8px 14px}
 
 @media(max-width:950px){
