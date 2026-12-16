@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swój rytm · Prezent dla Ciebie</title>
+<meta name="description" content="Od pierwszego kroku do własnego znaku. Odkryj sześć inspiracji dla Twojej tanecznej marki.">
+<meta property="og:title" content="Swój rytm · Prezent dla Ciebie"><meta property="og:description" content="Na Święta i urodziny. Odkryj, co kryje się w kopercie.">
+<meta property="og:image" content="https://lebroncoder2025.github.io/swoj-rytm/assets/share.jpg">
+<meta property="og:url" content="https://lebroncoder2025.github.io/swoj-rytm/"><meta property="og:type" content="website">
+<link rel="icon" href="assets/bow.svg"><link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><a class="brand" href="#"><img src="assets/bow.svg" alt="">Swój rytm</a>
+<nav><a href="#prezent">O prezencie</a><a href="#inspiracje">Inspiracje</a><a href="#proces">Jak to działa?</a><a href="#kontakt">Kontakt</a></nav>
+<button id="saved"><span class="heart"></span> Ulubione <span id="count">0</span></button>
+<button id="menu" aria-label="Menu" aria-expanded="false">☰</button></header>
+<main>
+<section class="hero">
+<div class="intro">
+<div class="label"><span class="spark">✧</span> Na Święta i urodziny</div>
+<h1>Twój prezent<br>to <i>własne logo.</i></h1>
+<p>Na parkiecie masz już swój rytm. Teraz czas na znak, który będzie tak samo Twój jak sposób, w jaki tańczysz.</p>
+<a class="cta" href="#inspiracje">Odkryj inspiracje <span>↓</span></a>
+</div>
+<div class="art"><img src="assets/dance.webp" alt="Tancerka w wirującej bordowej sukni" fetchpriority="high">
+<svg class="ribbon" viewBox="0 0 800 260" aria-hidden="true"><path d="M0 235C166 231 349 55 284 48S135 272 474 147Q680 72 810 2" fill="none" stroke="#e7bf83" stroke-width="1.6"/><path d="M0 235C124 246 255 127 286 77Q190 228 0 235M280 48C209 76 213 254 499 138Q256 229 280 48" fill="#e7bf83"/></svg>
+<span class="stars" aria-hidden="true">✦<b>✧</b></span></div>
+</section>
+<section id="prezent" class="center"><div class="label">✦ &nbsp; Dla Ciebie &nbsp; ✦</div><h2>Twoja pasja. Twoja marka. <i>Twój znak.</i></h2>
+<p>W pracy pilnujesz, żeby każda liczba trafiła na swoje miejsce. Po południu liczysz do ośmiu i nagle cała sala rusza razem z Tobą.</p>
+<p>W prezencie dostajesz indywidualny projekt logo. Wspólnie poszukamy sposobu, by w jednym znaku uchwycić to, co ludzie czują na Twoich zajęciach.</p></section>
+<section id="inspiracje"><div class="label">01 — 06</div><h2>Galeria <i>inspiracji</i></h2>
+<p>Otwórz projekt, żeby zobaczyć szczegóły. Sercem zaznacz to, co do Ciebie przemawia. „<span id="placeholder"></span>” to nazwa robocza.</p>
+<div id="grid"></div></section>
+<section id="proces"><h2>Stworzymy je<br><i>wspólnie.</i></h2><div>
+<ol><li>Opowiesz o sobie, swoich zajęciach i planach.</li><li>Wybierzemy kierunek lub zaczniemy od czystej kartki.</li><li>Powstaną pierwsze projekty specjalnie dla Ciebie.</li><li>Razem dopracujemy kształt, kolory i litery.</li><li>Otrzymasz gotowe logo i materiały do wykorzystania na zajęciach i w sieci.</li></ol></div></section>
+<section id="kontakt" class="center"><div class="label">Kontakt z projektantem</div><h2>Od czego <i>zaczniemy?</i></h2>
+<p>Może od piosenki, która zawsze wyciąga Cię na parkiet? Przygotuj wiadomość z ulubionymi projektami i przekaż ją osobie, od której masz ten prezent.</p>
+<p id="details"></p><button id="compose" class="cta">Przygotuj wiadomość <span>↗</span></button></section>
+</main><footer class="center"><img src="assets/bow.svg" width="64" alt=""><h2>Wszystkiego <i>najpiękniejszego!</i></h2><p>Na Święta życzę Ci czasu dla siebie. Na urodziny – odwagi do spełniania marzeń, także tych, o których mówisz jeszcze po cichu. Niech ten znak będzie początkiem czegoś Twojego.</p><a href="#">Wróć na górę ↑</a></footer>
+<dialog aria-labelledby="title"><button id="close" aria-label="Zamknij">×</button><div id="body"></div></dialog>
+</body></html>
