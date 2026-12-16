@@ -2,6 +2,10 @@
 
 [Otwórz prezent](https://lebroncoder2025.github.io/swoj-rytm/) · [Kartki do druku](output/pdf) · [16 nowych znaków](output/nowe.jpg) · [Wszystkie 34 znaki](output/inspiracje.jpg) · [Plansze z inspiracjami](output/logo) · [Kody QR](qr)
 
+[Świąteczny zestaw 6 PDF do druku](output/swieta.zip) · [Odwroty z życzeniami i QR](output/swieta-tyl.jpg)
+
+![Kartki taneczne 05–10](output/swieta.jpg)
+
 ![Porównanie awersów i rewersów](output/kartki.jpg)
 
 ## Druk
@@ -14,6 +18,12 @@ Wybierz jeden dwustronicowy PDF z katalogu `output/pdf`. Strona 1 to front, stro
 | 02 Ruch | Kreda jedwabista 350 g/m², opcjonalny lakier wybiórczy na sylwetce po przygotowaniu maski w drukarni. |
 | 03 Pauza | Gładki karton niepowlekany 320 g/m², bez folii. |
 | 04 Wstążka | Biały karton satynowany 350 g/m², matowe wykończenie. |
+| 05 Bombka | Kreda matowa 350 g/m², front soft touch. Złoto w CMYK. |
+| 06 Kula | Biały karton satynowany 350 g/m², bez folii. |
+| 07 Wianek | Biały gładki karton niepowlekany 320 g/m². |
+| 08 Gitara | Kreda jedwabista 350 g/m², matowe wykończenie. |
+| 09 Zmierzch | Kreda matowa 350 g/m², front soft touch. |
+| 10 Winyl | Biały karton satynowany 320 g/m². |
 
 Uzgodnij z drukarnią profil barwny dla wybranego papieru. PDF nie zawiera profilu ICC ani masek uszlachetnień. Zostaw kod bez lakieru i folii. Sprawdź telefonem odbitkę próbną przed zamówieniem nakładu.
 
@@ -24,7 +34,7 @@ Otwórz index.html w przeglądarce lub uruchom `python -m http.server 8000` i pr
 - W config.js edytuj tablicę designs. Kolejność pól to tytuł, styl, opis, typografia, ciemny kolor, jasny kolor i akcent. Funkcja category przypisuje projekty do filtrów.
 - W index.html edytuj teksty i metadane. W style.css zmienisz kolory i układ. W assets są zdjęcie wygenerowane na potrzeby projektu, podgląd udostępniania, kokarda SVG oraz lokalne fonty Cormorant Garamond i DM Sans z licencjami OFL.
 - W assets/marks.js znajdziesz 34 wektorowe znaki opracowane ze szkiców wygenerowanych w ImageGen. Kolejność odpowiada tablicy designs w config.js. Projekty 01–07 dotyczą kizomby, 08–13 bachaty, a 14–18 pokazują instruktorkę solo. Pozycje 19–30 to nowe znaki kizomby, a 31–34 bachaty. Nowe pozycje są wyświetlane najpierw, zgodnie z newOrder. Numeracja plików od 01 odpowiada kolejności w designs. [Znaki SVG](output/svg) mają przezroczyste tło. Są to inspiracje do dalszego uproszczenia i dopracowania.
-- Kody QR i kartki powstają z cards.py. W Pythonie zainstaluj zależności poleceniem `python -m pip install reportlab pymupdf qrcode pillow zxing-cpp "fonttools[woff]"`, potem uruchom `python cards.py` w katalogu projektu. Skrypt nadpisze wynikowe kartki i kody, sprawdzi format oraz odczyt QR z renderów PDF.
+- Kody QR i kartki 01–04 powstają z cards.py, a kartki 05–10 z winter.py i plików w output/svg. W Pythonie zainstaluj zależności poleceniem `python -m pip install reportlab pymupdf qrcode pillow zxing-cpp "fonttools[woff]"`, potem uruchom `python cards.py` oraz `python winter.py` w katalogu projektu. Skrypty nadpiszą wynikowe kartki i kody, sprawdzą format oraz odczyt QR z renderów PDF. Po zmianach odśwież również archiwum swieta.zip z PDF-ami 05–10.
 
 ## GitHub Pages
 
