@@ -92,3 +92,9 @@ section:not(.hero),footer{padding:64px 6%}
 dialog{padding:22px 16px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important;animation:none!important}}h1{line-height:1.07}
+[data-zoom]{cursor:zoom-in}
+.pair:has(.zoom){display:block}
+.pair:has(.zoom) button:not(.zoom){display:none}
+.zoom{display:block;width:100%;cursor:zoom-out}
+@media(max-width:720px){.pair .zoom{overflow:auto}.zoom svg{width:160%}}
+@media(max-width:360px){.brand{font-size:21px}#saved{padding:5px}}

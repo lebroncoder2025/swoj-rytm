@@ -35,7 +35,7 @@ function show(html,i=-1){
 function detail(i){
  let [name,type,idea,font,...colors]=designs[i]
  show(`<div class="tools"><button data-open="${(i+5)%6}" aria-label="Poprzedni">←</button> 0${i+1} / 06 <button data-open="${(i+1)%6}" aria-label="Następny">→</button>${like(i)}</div>
- <h2 id="title">${name}</h2><p>${idea}</p><div class="pair">${logo(i)}${logo(i,true)}</div><p>Typografia · ${font}</p>
+ <h2 id="title">${name}</h2><p>${idea}</p><div class="pair">${[false,true].map(dark=>`<button data-zoom aria-label="Powiększ logo – ${dark?"ciemne":"jasne"} tło" aria-pressed="false">${logo(i,dark)}</button>`).join("")}</div><p>Typografia · ${font}</p>
  <div class="colors">${colors.map(c=>'<span style="border-color:'+c+'">'+c+'</span>').join('')}</div>
  <h3>Wizytówka</h3><div class="mock" style="--paper:${colors[2]};--ink:${colors[0]};--light:${colors[1]}"><div>LEKCJE TAŃCA<br><br>${brand}<br>────────</div>${logo(i,true)}</div>`,i)
 }
@@ -46,6 +46,12 @@ function favorites(){
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button,a')
  if(!b)return
+ if(b.hasAttribute('data-zoom')){
+  const zoom=b.classList.toggle('zoom')
+  b.setAttribute('aria-pressed',zoom)
+  b.setAttribute('aria-label',b.getAttribute('aria-label').replace(zoom?'Powiększ':'Pomniejsz',zoom?'Pomniejsz':'Powiększ'))
+  b.scrollIntoView({block:'center'})
+ }
  if(b.dataset.open!=null)detail(+b.dataset.open)
  if(b.dataset.like!=null){
   let i=+b.dataset.like
@@ -68,7 +74,7 @@ document.addEventListener('keydown',e=>{
  if(dialog.open&&current>=0&&['ArrowLeft','ArrowRight'].includes(e.key))detail((current+(e.key==='ArrowRight'?1:5))%6)
  if(e.key==='Escape'&&$('nav.open'))$('#menu').click()
 })
-dialog.onclick=e=>{if(e.target===dialog&&e.target.getBoundingClientRect().left>e.clientX)dialog.close()}
+dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}}
 const {name:designer,email,phone,social}=contact
 $('#details').textContent=designer
 for(let {name,url} of [{name:email,url:'mailto:'+email},{name:phone,url:'tel:'+phone},...social]){
