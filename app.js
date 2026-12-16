@@ -8,10 +8,28 @@ const marks=[
  '<circle cx="158" cy="36" r="7"/><path d="M95 50Q154 78 207 12Q184 47 166 53Q144 68 174 76Q206 84 229 66Q200 98 151 80Q129 80 96 114Q112 90 140 74Q164 56 95 50"/>',
  '<path d="M62 50H234L220 61H53ZM83 121H249L263 110H97Z"/>',
  Array.from({length:5},(_,i)=>'<path d="M160 75C108 13 212 13 160 75Z" transform="rotate('+i*72+' 160 68)" fill="none" stroke="currentColor" stroke-width="1.7"/>').join(''),
- [16,34,58,80,54,30,44,66,33].map((h,i)=>'<rect rx="4" x="'+(108+i*12)+'" y="'+(67-h/2)+'" height="'+h+'" width="8"/>').join('')
+ [16,34,58,80,54,30,44,66,33].map((h,i)=>'<rect rx="4" x="'+(108+i*12)+'" y="'+(67-h/2)+'" height="'+h+'" width="8"/>').join(''),
+ '<circle cx="146" cy="33" r="11"/><circle cx="170" cy="38" r="9"/><path d="M154 49Q100 30 134 107Q123 60 162 55Q183 56 179 110Q222 27 154 49M148 110Q190 83 143 61Q165 83 148 110"/>',
+ '<path d="M131 29h26v3h-8v68h8v3h-26v-3h7V32h-7ZM176 29h22v3h-9l-32 31q61 71 53 15q14 64-61-14l34-32h-7Z"/><path d="M171 19C94 26 98 110 169 111" stroke="currentColor" fill="none" stroke-width="2"/>',
+ '<path fill="none" stroke="currentColor" stroke-width="2" d="M95 106Q148 102 132 80C95 14 153 12 159 47l-6 15 6 3-5 5q0 15-14 8M225 106Q172 102 188 80C225 14 167 12 161 47l6 15-6 3 5 5q0 15 14 8"/>',
+ Array.from({length:6},(_,k)=>`<path d="M97 86Q133 ${-22+k*11} 160 ${50+k*6}T223 48" stroke="currentColor" stroke-width="2" fill="none"/>`).join(''),
+ '<path d="M158 110C63 67 146 -26 158 57Q112 29 158 110M162 22C257 65 174 158 162 75Q208 103 162 22"/>',
+ '<g transform="skewX(-18)"><rect x="163" y="34" width="12" height="32"/><rect x="183" y="34" width="12" height="32"/></g>',
+ '<circle cx="160" cy="65" r="49" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M174 31A24 24 0 1 0 187 63A26 26 0 0 1 174 31M112 70h96l-48 5ZM120 80h80l-40 5ZM130 90h60l-30 5ZM142 100h36l-18 4Z"/>',
+ '<path d="M160 65C81 -43 80 165 160 65S241 173 160 65Z" fill="none" stroke="currentColor" stroke-width="9" transform="rotate(-23 160 65)"/><circle cx="121" cy="32" r="5"/><circle cx="199" cy="98" r="5"/>',
+ [0,1,2,3,4,5,6,7].map(k=>`<circle cx="${104+k*16}" cy="${k<4?47+k*8:79-(k-4)*8}" r="${k%4===3?4:6}" stroke="currentColor" stroke-width="2" fill="${k%4===3?'none':'currentColor'}"/>`).join(''),
+ Array.from({length:6},(_,k)=>`<path d="M133 108L${133+k*6} 23C206 15 196 60 150 61C218 52 211 115 133 108" fill="none" stroke="currentColor" stroke-width="1.5"/>`).join(''),
+ '<path d="M65 95Q176 0 181 59Q187 91 135 84Q113 71 178 59Q224 48 235 19Q233 56 260 51Q230 59 225 91Q225 57 196 65C88 88 168 86 166 62Q160 40 65 95"/>',
+ '<path d="M112 73a48 48 0 0 1 96 0Q181 52 160 68T112 73M112 80Q137 92 160 76T208 80Q188 68 160 86T112 80M125 95Q147 103 164 93T195 91Q166 117 125 95"/>'
 ]
 function logo(i,dark=false){
  let [,,,font,a,b]=designs[i]
+ if(i>=6){
+  const upper=[7,8,9,12,13,14,16].includes(i)
+  const label=upper?brand.toUpperCase():brand
+  return `<svg role="img" aria-label="Logo ${brand}" viewBox="0 0 320 180" style="background:${dark?a:b};color:${dark?b:a}" fill="currentColor">${marks[i]}
+  <text x="160" y="${i===11?121:146}" text-anchor="middle" font-family="${font.startsWith('DM')?'Sans':'Display'}" font-style="${font.includes('Italic')?'italic':'normal'}" font-size="${i===11?57:upper?23:38}" letter-spacing="${upper?6:0}">${label}</text></svg>`
+ }
  return `<svg role="img" aria-label="Logo ${brand}" viewBox="0 0 320 180" style="background:${dark?a:b};color:${dark?b:a}" fill="currentColor">${marks[i]}
  <text x="160" y="${[110,139,145,105,145,141][i]}" text-anchor="middle" font-family="${['Display','Sans','Display','Arial','Display','Sans'][i]}" font-size="${[80,20,36,55,26,29][i]}" letter-spacing="${[-4,7,1,-2,6,-1][i]}" font-weight="${i===3?900:400}" font-style="${[0,3].includes(i)?'italic':'normal'}">${[1,3,4].includes(i)?brand.toUpperCase():i===5?brand.toLowerCase():brand}</text></svg>`
 }
@@ -22,8 +40,19 @@ function update(){
  $('#count').textContent=fav.size
  document.querySelectorAll('[data-like]').forEach(el=>el.setAttribute('aria-pressed',fav.has(+el.dataset.like)))
 }
-$('#grid').innerHTML=designs.map(([name,type],i)=>`<article><button data-open="${i}">${logo(i,i%2)}<strong>0${i+1} &nbsp; ${name} ↗</strong>${type}</button>${like(i)}</article>`).join('')
-update()
+const order=[6,7,8,9,10,11,12,13,14,15,16,17,0,1,2,3,4,5]
+const num=i=>String(order.indexOf(i)+1).padStart(2,'0')
+let visible=order, sequence=order
+const filters=['Wszystkie','Kizomba','Bachata','Uniwersalne']
+$('#filters').innerHTML=filters.map(f=>`<button data-filter="${f}">${f} <small>${order.filter(i=>f===filters[0]||category(i)===f).length}</small></button>`).join('')
+function render(filter){
+ visible=order.filter(i=>filter===filters[0]||category(i)===filter)
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter))
+ $('#grid').innerHTML=visible.map((i,k)=>`<article><button data-open="${i}">${logo(i,k%2)}<strong>${num(i)} &nbsp; ${designs[i][0]} ↗</strong>${category(i)} · ${designs[i][1]}</button>${like(i)}</article>`).join('')
+ update()
+}
+render(filters[0])
+const step=(i,d)=>sequence[(sequence.indexOf(i)+d+sequence.length)%sequence.length]
 let current=-1
 function show(html,i=-1){
  current=i
@@ -34,16 +63,15 @@ function show(html,i=-1){
 }
 function detail(i){
  let [name,type,idea,font,...colors]=designs[i]
- show(`<div class="tools"><button data-open="${(i+5)%6}" aria-label="Poprzedni">←</button> 0${i+1} / 06 <button data-open="${(i+1)%6}" aria-label="Następny">→</button>${like(i)}</div>
- <h2 id="title">${name}</h2><p>${idea}</p><div class="pair">${[false,true].map(dark=>`<button data-zoom aria-label="Powiększ logo – ${dark?"ciemne":"jasne"} tło" aria-pressed="false">${logo(i,dark)}</button>`).join("")}</div><p>Typografia · ${font}</p>
+ show(`<div class="tools ${sequence.length===1?"single":""}"><button data-open="${step(i,-1)}" aria-label="Poprzedni">←</button> ${sequence.indexOf(i)+1} / ${sequence.length} <button data-open="${step(i,1)}" aria-label="Następny">→</button>${like(i)}</div>
+ <div class="label">${category(i)} · ${type}</div><h2 id="title">${name}</h2><p>${idea}</p><div class="pair">${[false,true].map(dark=>`<button data-zoom aria-label="Powiększ logo – ${dark?"ciemne":"jasne"} tło" aria-pressed="false">${logo(i,dark)}</button>`).join("")}</div><p>Typografia · ${font}</p>
  <div class="colors">${colors.map(c=>'<span style="border-color:'+c+'">'+c+'</span>').join('')}</div>
- <h3>Wizytówka</h3><div class="mock" style="--paper:${colors[2]};--ink:${colors[0]};--light:${colors[1]}"><div>LEKCJE TAŃCA<br><br>${brand}<br>────────</div>${logo(i,true)}</div>`,i)
+ <h3>Wizytówka</h3><div class="mock" style="--paper:${colors[2]};--ink:${colors[0]};--light:${colors[1]}"><div>${i<6?"KIZOMBA · BACHATA":category(i).toUpperCase()}<br><br>${brand}<br>────────</div>${logo(i,true)}</div>`,i)
 }
-const list=()=>[...fav].map(i=>designs[i][0]).join(', ')
 function favorites(){
- show('<h2 id="title">Ulubione</h2>'+(fav.size?[...fav].map(i=>`<div class="row"><button data-open="${i}">${designs[i][0]} ↗</button>${like(i)}</div>`).join('')+'<button class="cta" id="copy">Kopiuj listę</button>':'<p>Zaznacz sercem projekty, do których chcesz wrócić.</p><a class="cta" href="#inspiracje" id="browse">Zobacz galerię</a>'),-2)
+ show('<h2 id="title">Ulubione</h2>'+(fav.size?'<div class="saved-grid">'+[...fav].map(i=>`<article><button data-open="${i}">${logo(i)}${designs[i][0]}</button>${like(i)}</article>`).join('')+'</div>':'<p>Zaznacz sercem projekty, do których chcesz wrócić.</p><a class="cta" href="#inspiracje" id="browse">Zobacz galerię</a>'),-2)
 }
-document.addEventListener('click',async e=>{
+document.addEventListener('click',e=>{
  const b=e.target.closest('button,a')
  if(!b)return
  if(b.hasAttribute('data-zoom')){
@@ -52,7 +80,12 @@ document.addEventListener('click',async e=>{
   b.setAttribute('aria-label',b.getAttribute('aria-label').replace(zoom?'Powiększ':'Pomniejsz',zoom?'Pomniejsz':'Powiększ'))
   b.scrollIntoView({block:'center'})
  }
- if(b.dataset.open!=null)detail(+b.dataset.open)
+ if(b.dataset.filter)render(b.dataset.filter)
+ if(b.dataset.open!=null){
+  if(!dialog.open)sequence=visible
+  else if(current===-2)sequence=[...fav]
+  detail(+b.dataset.open)
+ }
  if(b.dataset.like!=null){
   let i=+b.dataset.like
   if(!fav.delete(i))fav.add(i)
@@ -62,27 +95,12 @@ document.addEventListener('click',async e=>{
  }
  if(b.id==='saved')favorites()
  if(['browse','close'].includes(b.id))dialog.close()
- if(b.id==='copy'){
-  let s=$('textarea')?.value||list()
-  try{await navigator.clipboard.writeText(s);b.textContent='Skopiowano ✓'}catch{prompt('Skopiuj tekst',s)}
- }
  let open=b.id==='menu'&&!$('nav').classList.contains('open')
  $('nav').classList.toggle('open',open)
  $('#menu').setAttribute('aria-expanded',open)
 })
 document.addEventListener('keydown',e=>{
- if(dialog.open&&current>=0&&['ArrowLeft','ArrowRight'].includes(e.key))detail((current+(e.key==='ArrowRight'?1:5))%6)
+ if(dialog.open&&current>=0&&['ArrowLeft','ArrowRight'].includes(e.key))detail(step(current,e.key==='ArrowRight'?1:-1))
  if(e.key==='Escape'&&$('nav.open'))$('#menu').click()
 })
 dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}}
-const {name:designer,email,phone,social}=contact
-$('#details').textContent=designer
-for(let {name,url} of [{name:email,url:'mailto:'+email},{name:phone,url:'tel:'+phone},...social]){
- if(name){let a=document.createElement('a');a.textContent=name;a.href=url;$('#details').append(' ',a)}
-}
-$('#compose').onclick=()=>{
- show('<h2 id="title">Twoja wiadomość</h2><textarea aria-label="Treść wiadomości" rows="6"></textarea><button class="cta" id="copy">Kopiuj wiadomość</button>'+(email?' <a id="mail">Otwórz pocztę</a>':''))
- let t=$('textarea')
- t.value='Cześć! Chciałabym zacząć pracę nad logo moich zajęć tanecznych. '+(fav.size?'Podobają mi się te kierunki – '+list()+'. ':'')+'Kiedy możemy porozmawiać?'
- if(email){t.oninput=()=>$('#mail').href='mailto:'+email+'?subject=Logo&body='+encodeURIComponent(t.value);t.oninput()}
-}

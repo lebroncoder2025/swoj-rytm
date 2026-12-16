@@ -1,6 +1,6 @@
 # Swój rytm
 
-[Otwórz prezent](https://lebroncoder2025.github.io/swoj-rytm/) · [Kartki do druku](output/pdf) · [Plansze z inspiracjami](output/logo) · [Kody QR](qr)
+[Otwórz prezent](https://lebroncoder2025.github.io/swoj-rytm/) · [Kartki do druku](output/pdf) · [Wszystkie 18 znaków](output/inspiracje.jpg) · [Plansze z inspiracjami](output/logo) · [Kody QR](qr)
 
 ![Porównanie awersów i rewersów](output/kartki.jpg)
 
@@ -19,11 +19,11 @@ Uzgodnij z drukarnią profil barwny dla wybranego papieru. PDF nie zawiera profi
 
 ## Edycja strony
 
-Otwórz index.html w przeglądarce lub uruchom `python -m http.server 8000` i przejdź pod http://localhost:8000/. Strona jest statyczna. Galeria wymaga JavaScriptu. Ulubione trafiają do localStorage danej przeglądarki. Przy braku dostępu do schowka tekst można skopiować ręcznie.
+Otwórz index.html w przeglądarce lub uruchom `python -m http.server 8000` i przejdź pod http://localhost:8000/. Strona jest statyczna. Galeria wymaga JavaScriptu. Ulubione trafiają do localStorage danej przeglądarki. Serduszka pozwalają zestawić wybrane znaki w prywatnej galerii. Strona służy wyłącznie do prezentacji inspiracji.
 
-- W config.js zmień brand (roboczo Luma), contact (name, email, phone i social jako tablica obiektów z name i url) oraz designs. Kolejność pól to tytuł, styl, opis, typografia, ciemny kolor, jasny kolor i akcent. Wpisuj wyłącznie dane przeznaczone do publicznego udostępnienia. Przy pustych polach kontaktowych dostępna jest wiadomość do skopiowania. Podanie e-maila dodaje link do programu pocztowego.
+- W config.js zmień brand (roboczo Luma) oraz designs. Kolejność pól to tytuł, styl, opis, typografia, ciemny kolor, jasny kolor i akcent. Funkcja category przypisuje projekty do filtrów.
 - W index.html edytuj teksty i metadane. W style.css zmienisz kolory i układ. W assets są zdjęcie wygenerowane na potrzeby projektu, podgląd udostępniania, kokarda SVG oraz lokalne fonty Cormorant Garamond i DM Sans z licencjami OFL.
-- W app.js tablica marks zawiera rysunki SVG, a funkcja logo składa znak z napisem. Zachowaj kolejność zgodną z designs. Po zmianie długości nazwy dopasuj wielkości liter i sprawdź układ. Sześć propozycji to szkice do rozmowy z projektantem. Plansze PNG są statycznym zapisem pierwotnych inspiracji.
+- W app.js tablica marks zawiera rysunki SVG, a funkcja logo składa znak z napisem. Zachowaj kolejność zgodną z designs. Po zmianie długości nazwy dopasuj wielkości liter i sprawdź układ. Kolejność prezentacji ustala tablica order, dzięki czemu wcześniejsze ulubione zachowują swoje identyfikatory. Plansze PNG są ponumerowane tak jak galeria. Projekty 01–08 dotyczą kizomby, 09–12 bachaty, a 13–18 to inspiracje uniwersalne.
 - Kody QR i kartki powstają z cards.py. W Pythonie zainstaluj zależności poleceniem `python -m pip install reportlab pymupdf qrcode pillow zxing-cpp "fonttools[woff]"`, potem uruchom `python cards.py` w katalogu projektu. Skrypt nadpisze wynikowe kartki i kody, sprawdzi format oraz odczyt QR z renderów PDF.
 
 ## GitHub Pages
